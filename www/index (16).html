@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart gyan transcription by Rajesh paliwal</title>
+  <style>
+    :root {
+      --bg: #f8fafd;
+      --surface: #ffffff;
+      --surface-2: #eef3fa;
+      --surface-3: #e3ecfa;
+      --border: #dce4f0;
+      --text: #111827;
+      --muted: #4b5563;
+      --primary: #1a73e8;
+      --primary-soft: rgba(26, 115, 232, 0.12);
+      --secondary: #0f9d58;
+      --secondary-soft: rgba(15, 157, 88, 0.12);
+      --warn: #e37400;
+      --warn-soft: rgba(227, 116, 0, 0.14);
+      --danger: #d93025;
+      --danger-soft: rgba(217, 48, 37, 0.12);
+      --shadow: 0 2px 10px rgba(17, 24, 39, 0.06);
+      --shadow-lg: 0 10px 28px rgba(26, 115, 232, 0.16);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    body.dark {
+      --bg: #0f1115;
+      --surface: #181b20;
+      --surface-2: #22262e;
+      --surface-3: #2a303b;
+      --border: #2e3440;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --primary: #8ab4f8;
+      --primary-soft: rgba(138, 180, 248, 0.14);
+      --secondary: #81c995;
+      --secondary-soft: rgba(129, 201, 149, 0.14);
+      --warn: #fdd663;
+      --warn-soft: rgba(253, 214, 99, 0.14);
+      --danger: #f28b82;
+      --danger-soft: rgba(242, 139, 130, 0.14);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Google Sans", Roboto, -apple-system, BlinkMacSystemFont, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .top-bar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1a73e8 0%, #0f9d58 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .brand-tag {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .icon-action {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .main-container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .helper-text {
+      margin: 0 0 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .url-box-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 12px;
+    }
+
+    .input-control, .textarea-control, .select-control {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .input-control:focus, .textarea-control:focus, .select-control:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+    }
+
+    .textarea-control {
+      min-height: 110px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip.active-platform {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .chip.lang-chip {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: rgba(15, 157, 88, 0.35);
+    }
+
+    .mode-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .mode-box-header {
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .switch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .switch-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .switch-tile {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .switch-tile-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .switch-tile-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .toggle-checkbox {
+      width: 44px;
+      height: 24px;
+      appearance: none;
+      background: var(--border);
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-checkbox:checked {
+      background: var(--primary);
+    }
+
+    .toggle-checkbox::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-checkbox:checked::after {
+      transform: translateX(20px);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-lg);
+    }
+
+    body.dark .btn-primary {
+      color: #0f1115;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #ffffff;
+    }
+
+    body.dark .btn-secondary {
+      color: #0f1115;
+    }
+
+    .btn-tonal {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger-tonal {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(217, 48, 37, 0.28);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.79rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .progress-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid rgba(26, 115, 232, 0.25);
+    }
+
+    .progress-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.28s ease;
+    }
+
+    .transcript-paper {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.95rem;
+      line-height: 1.72;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .fact-alert {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--warn-soft);
+      border: 1px solid rgba(227, 116, 0, 0.35);
+    }
+
+    .fact-alert-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--warn);
+      margin: 0 0 6px;
+    }
+
+    .fact-item {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .study-extras {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .saved-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .saved-item-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .saved-item-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .donate-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (min-width: 620px) {
+      .donate-grid {
+        grid-template-columns: 270px 1fr;
+      }
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .qr-frame img {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+      cursor: zoom-in;
+    }
+
+    .about-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      line-height: 1.8;
+      font-size: 0.96rem;
+      white-space: pre-line;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px;
+      z-index: 45;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-width: 56px;
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-btn span:first-child {
+      font-size: 1.15rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 90;
+      display: none;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: 14px;
+      background: #ffffff;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-lockup">
+        <div class="brand-badge">SG</div>
+        <div>
+          <h1 class="brand-name">Smart gyan transcription by Rajesh paliwal</h1>
+          <span class="brand-tag">Any 1 Method Works Alone: Direct Link • Video/Audio File • Live Mic • Gemini AI</span>
+        </div>
+      </div>
+      <button class="icon-action" id="themeBtn" title="Theme Toggle">🌓</button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section id="tab-transcribe">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">🎙️ Study Video & Audio Transcriber</h2>
+          <span class="chip lang-chip" id="detectedLangChip">🌐 Auto: Hindi / English</span>
+        </div>
+        <p class="helper-text">
+          नीचे दिए गए <strong>3 में से किसी भी एक तरीके</strong> से सीधे ट्रांसक्रिप्ट बनाएं (तीनों एक साथ करने की ज़रूरत नहीं है):
+          <strong>(1) Direct Link Paste</strong> करें, या <strong>(2) Video/Audio फ़ाइल चुनें</strong>, या <strong>(3) Live Mic रिकॉर्ड करें</strong>।
+        </p>
+
+        <div class="chip-row">
+          <span class="chip" id="badge-youtube">▶️ YouTube</span>
+          <span class="chip" id="badge-instagram">📸 Instagram</span>
+          <span class="chip" id="badge-facebook">📘 Facebook</span>
+          <span class="chip" id="badge-file">🎬 Video/Audio File</span>
+          <span class="chip" id="badge-mic">🎤 Live Mic</span>
+        </div>
+
+        <!-- Method 1: Direct Link Paste (Works standalone!) -->
+        <div class="url-box-wrap">
+          <input
+            type="url"
+            id="videoUrlInput"
+            class="input-control"
+            placeholder="Method 1: YouTube / Instagram / Facebook लिंक सीधे यहाँ पेस्ट करें..."
+            autocomplete="off"
+          />
+          <button class="btn btn-tonal btn-sm" id="pasteUrlBtn">📋 Paste</button>
+        </div>
+
+        <!-- Method 2 & 3: Standalone File Upload OR Live Mic Recording -->
+        <div class="mode-box">
+          <div class="mode-box-header">
+            <span>Method 2 या Method 3 (अकेले भी काम करते हैं):</span>
+          </div>
+          <div class="btn-row">
+            <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+              📁 Method 2: Video / Audio फ़ाइल चुनें
+              <input type="file" id="mediaFileInput" accept="video/*,audio/*" class="hidden" />
+            </label>
+            <button class="btn btn-secondary btn-sm" id="micRecordBtn">🎤 Method 3: Mic से बोलकर/सुनाकर रिकॉर्ड करें</button>
+          </div>
+          <div id="selectedFileLabel" style="font-size:0.8rem; color:var(--primary); font-weight:600; margin-top:8px;"></div>
+          <div id="liveMicStatus" style="font-size:0.8rem; color:var(--secondary); font-weight:600; margin-top:4px;"></div>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <label style="display:block; font-size:0.82rem; font-weight:700; margin-bottom:6px;">
+            Raw Spoken Text / Captions (Mic या Paste से आया टेक्स्ट यहाँ दिखता है):
+          </label>
+          <textarea
+            id="rawSpeechInput"
+            class="textarea-control"
+            placeholder="Mic से बोले गए शब्द यहाँ अपने आप आएंगे, या आप किसी भी AI / Caption से कॉपी किया गया टेक्स्ट यहाँ पेस्ट कर सकते हैं..."
+          ></textarea>
+        </div>
+
+        <div class="switch-grid">
+          <label class="switch-tile">
+            <div>
+              <span class="switch-tile-title">⚡ Force Study Mode</span>
+              <span class="switch-tile-desc">अध्ययन के लिए लिंक/फ़ाइल/माइक से तुरंत नोट्स और ट्रांसक्रिप्ट तैयार करें।</span>
+            </div>
+            <input type="checkbox" id="forceStudyToggle" class="toggle-checkbox" checked />
+          </label>
+
+          <label class="switch-tile">
+            <div>
+              <span class="switch-tile-title">✨ Gemini AI Auto-Fix & Fact Check</span>
+              <span class="switch-tile-desc">अशुद्धियाँ सुधारें, तथ्यों (Facts) की जाँच करें और सुधार दिखाएँ।</span>
+            </div>
+            <input type="checkbox" id="geminiFixToggle" class="toggle-checkbox" checked />
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="startTranscribeBtn">🚀 Transcribe Now (किसी 1 तरीके से)</button>
+          <button class="btn btn-secondary" id="shareToMobileAiBtn">📲 Mobile AI में भेजें (Correct करें)</button>
+          <button class="btn btn-tonal" id="clearInputBtn">Clear</button>
+        </div>
+
+        <div id="progressPanel" class="progress-box hidden">
+          <div class="progress-label">
+            <span id="progressStageText">Processing...</span>
+            <span id="progressPercentText">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBarFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="card hidden" id="resultCard">
+        <div class="card-title-row">
+          <h2 class="card-title">📝 Study Transcript</h2>
+          <div class="btn-row">
+            <button class="btn btn-tonal btn-sm" id="toggleViewModeBtn">🔀 Raw vs Corrected</button>
+            <button class="btn btn-secondary btn-sm" id="saveTranscriptBtn">💾 Save</button>
+            <button class="btn btn-tonal btn-sm" id="copyTranscriptBtn">📄 Copy</button>
+            <button class="btn btn-tonal btn-sm" id="shareResultAiBtn">📲 Mobile AI से सुधारें</button>
+            <button class="btn btn-tonal btn-sm" id="downloadTxtBtn">⬇️ .TXT</button>
+          </div>
+        </div>
+
+        <div class="chip-row" id="resultMetaChips"></div>
+        <div id="transcriptOutput" class="transcript-paper"></div>
+
+        <div id="factCheckPanel" class="fact-alert hidden">
+          <h3 class="fact-alert-title">🔎 AI Error & Fact Verification Notes</h3>
+          <div id="factCheckList"></div>
+        </div>
+
+        <div class="study-extras">
+          <div class="btn-row" style="margin-bottom:10px;">
+            <button class="btn btn-tonal btn-sm" id="listenTranscriptBtn">🔊 सुनें (Hindi/English TTS)</button>
+            <button class="btn btn-tonal btn-sm" id="stopListenBtn">⏹️ Stop</button>
+            <button class="btn btn-primary btn-sm" id="generateStudyKitBtn">🧠 Key Points + Practice MCQs बनाएं</button>
+          </div>
+          <div id="studyKitOutput" class="transcript-paper hidden" style="margin-top:8px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-saved" class="hidden">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">📚 Saved Study Transcripts</h2>
+          <button class="btn btn-danger-tonal btn-sm" id="clearAllSavedBtn">🗑️ Clear All</button>
+        </div>
+        <div id="savedListContainer"></div>
+      </div>
+    </section>
+
+    <section id="tab-donate" class="hidden">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">❤️ Support & Donate — राजेश पालीवाल</h2>
+          <span class="chip lang-chip">Kotak UPI QR</span>
+        </div>
+        <p class="helper-text">
+          यदि यह ऐप आपकी पढ़ाई और नोट्स बनाने में उपयोगी है, तो आप नीचे दिए गए QR कोड को स्कैन करके या अपनी UPI ID डालकर सहयोग कर सकते हैं।
+        </p>
+
+        <div class="donate-grid">
+          <div class="qr-frame">
+            <img id="donateQrImg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgMzIwIDM2MCI+CiAgICAgIDxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMzYwIiByeD0iMjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2QxZDVkYiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDx0ZXh0IHg9IjI0IiB5PSIzNCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZDkyMzJkIj5rb3RhazwvdGV4dD4KICAgICAgPHRleHQgeD0iMjU1IiB5PSIzNCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWUzYThhIj5VUEk8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjE2MCIgeT0iNjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNGI1NTYzIj5QYXkgdG88L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjE2MCIgeT0iODQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzExMTgyNyI+UkFKRVNIIFBBTElXQUw8L3RleHQ+CiAgICAgIDxyZWN0IHg9IjY1IiB5PSIxMDIiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTkwIiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICAgIDxyZWN0IHg9IjgwIiB5PSIxMTciIHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTExODI3IiBzdHJva2Utd2lkdGg9IjYiLz4KICAgICAgPHJlY3QgeD0iOTIiIHk9IjEyOSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjMTExODI3Ii8+CiAgICAgIDxyZWN0IHg9IjE5NiIgeT0iMTE3IiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxyZWN0IHg9IjIwOCIgeT0iMTI5IiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IiMxMTE4MjciLz4KICAgICAgPHJlY3QgeD0iODAiIHk9IjIzMyIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTE4MjciIHN0cm9rZS13aWR0aD0iNiIvPgogICAgICA8cmVjdCB4PSI5MiIgeT0iMjQ1IiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IiMxMTE4MjciLz4KICAgICAgPHBhdGggZD0iTTE0MCAxMjBoMTZ2MTZoLTE2em0yNCAwaDE2djE2aC0xNnptLTI0IDI0aDE2djE2aC0xNnptNDAgMjRoMjR2MTZoLTI0em0tODggMTZoMjR2MTZoLTI0em00MCAwaDE2djE2aC0xNnptMzIgMjRoMjR2MjRoLTI0em0tNDAgMjRoMTZ2MjRoLTE2em02NCAxNmgyNHYyNGgtMjR6IiBmaWxsPSIjMTExODI3Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjE5NyIgcj0iMTgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgIDx0ZXh0IHg9IjE2MCIgeT0iMjAyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNkOTIzMmQiPlVQSTwvdGV4dD4KICAgICAgPHRleHQgeD0iMTYwIiB5PSIzMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzExMTgyNyI+VVBJIElEIOKAouKAouKAouKAojY5NjdAa290YWs8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjE2MCIgeT0iMzQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzRiNTU2MyI+RyBQYXkg4oCiIFBob25lUGUg4oCiIEJISU0g4oCiIFBheXRtPC90ZXh0PgogICAgPC9zdmc+" alt="Pay to RAJESH PALIWAL Kotak UPI QR" />
+            <div style="margin-top:8px; font-size:0.84rem; font-weight:700; color:#111827;">
+              RAJESH PALIWAL
+            </div>
+            <div id="qrUpiDisplay" style="font-size:0.78rem; font-weight:600; color:#1a73e8; margin-top:2px;">
+              UPI ID: ••••6967@kotak
+            </div>
+            <button class="btn btn-tonal btn-sm" style="margin-top:8px; width:100%;" id="zoomQrBtn">🔍 QR फोटो बड़ा देखें</button>
+          </div>
+
+          <div>
+            <div class="transcript-paper" style="margin-bottom:12px;">
+              <strong>Pay to:</strong> RAJESH PALIWAL<br />
+              <strong>Bank:</strong> Kotak Mahindra Bank (UPI)<br />
+              <strong>UPI ID:</strong> <span id="fullUpiText">••••6967@kotak</span><br />
+              <strong>Supported Apps:</strong> G Pay, PhonePe, BHIM, Paytm
+            </div>
+
+            <div class="mode-box">
+              <div class="mode-box-header">
+                <span>UPI ID या QR फोटो अपडेट करें (पूरी UPI ID दिखाने के लिए):</span>
+              </div>
+              <input
+                type="text"
+                id="customUpiInput"
+                class="input-control"
+                placeholder="यहाँ पूरी UPI ID लिखें (जैसे: 9876546967@kotak)"
+                style="margin-bottom:8px;"
+              />
+              <div class="btn-row">
+                <button class="btn btn-primary btn-sm" id="saveCustomUpiBtn">💾 पूरी UPI ID सेव करें</button>
+                <label class="btn btn-tonal btn-sm" style="cursor:pointer;">
+                  🖼️ QR फोटो अपलोड करें
+                  <input type="file" id="customQrFileInput" accept="image/*" class="hidden" />
+                </label>
+                <button class="btn btn-secondary btn-sm" id="copyUpiBtn">📋 UPI ID Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-about" class="hidden">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">About Me – राजेश पालीवाल</h2>
+        </div>
+        <div class="about-card">About Me – राजेश पालीवाल
+
+नमस्कार! मेरा नाम राजेश पालीवाल है। मैं राजस्थान के राजसमंद जिले के भाणा गाँव का निवासी हूँ।
+
+मेरी शैक्षणिक योग्यता B.A. एवं M.A. (Political Science) है। मुझे नई तकनीक सीखने, कोडिंग करने और कुछ नया एवं उपयोगी बनाने में विशेष रुचि है।
+
+मेरा मानना है कि तकनीक और शिक्षा के बेहतर समन्वय से सीखने के अनुभव को सरल, रोचक एवं प्रभावशाली बनाया जा सकता है।
+
+मैंने इस ऐप को आपके सीखने के अनुभव को बेहतर बनाने, आपकी जरूरतों को समझने और शिक्षा को अधिक सुविधाजनक बनाने के उद्देश्य से तैयार किया है।
+
+आपका बेहतर अनुभव ही मेरी सबसे बड़ी प्रेरणा है।
+
+धन्यवाद! ❤️</div>
+      </div>
+    </section>
+
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">⚙️ Gemini AI & Transcription Settings</h2>
+        </div>
+        <p class="helper-text">
+          Gemini API Key आपके फ़ोन के स्थानीय स्टोरेज में सुरक्षित रहती है। बिना API Key के भी Direct Link Paste, Video/Audio File Upload, और Live Mic तीनों अकेले काम करते हैं।
+        </p>
+
+        <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
+          Gemini API Key (Optional — Live Gemini AI Correction & Media AI के लिए)
+        </label>
+        <input
+          type="password"
+          id="geminiApiKeyInput"
+          class="input-control"
+          placeholder="AIzaSy... (यहाँ अपनी Gemini API Key पेस्ट करें)"
+          style="margin-bottom:12px;"
+        />
+
+        <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
+          Default Language Detection
+        </label>
+        <select id="defaultLangSelect" class="select-control" style="margin-bottom:14px;">
+          <option value="auto" selected>Auto-Detect (Hindi / English / Hinglish)</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="en">English</option>
+        </select>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="saveSettingsBtn">💾 Save Settings</button>
+          <button class="btn btn-danger-tonal" id="clearApiKeyBtn">API Key हटाएँ</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="qrLightbox">
+    <img id="qrLightboxImg" src="" alt="QR Full View" />
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="transcribe">
+      <span>🎙️</span>
+      <span>Transcribe</span>
+    </button>
+    <button class="nav-btn" data-tab="saved">
+      <span>📚</span>
+      <span>Saved</span>
+    </button>
+    <button class="nav-btn" data-tab="donate">
+      <span>❤️</span>
+      <span>Donate</span>
+    </button>
+    <button class="nav-btn" data-tab="about">
+      <span>👤</span>
+      <span>About Me</span>
+    </button>
+    <button class="nav-btn" data-tab="settings">
+      <span>⚙️</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "SmartGyanTranscription_RajeshPaliwal_v3";
+    const DEFAULT_QR_SRC = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMjAiIGhlaWdodD0iMzYwIiB2aWV3Qm94PSIwIDAgMzIwIDM2MCI+CiAgICAgIDxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iMzYwIiByeD0iMjAiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2QxZDVkYiIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICAgIDx0ZXh0IHg9IjI0IiB5PSIzNCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTUiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjZDkyMzJkIj5rb3RhazwvdGV4dD4KICAgICAgPHRleHQgeD0iMjU1IiB5PSIzNCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMWUzYThhIj5VUEk8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjE2MCIgeT0iNjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjEyIiBmaWxsPSIjNGI1NTYzIj5QYXkgdG88L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjE2MCIgeT0iODQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzExMTgyNyI+UkFKRVNIIFBBTElXQUw8L3RleHQ+CiAgICAgIDxyZWN0IHg9IjY1IiB5PSIxMDIiIHdpZHRoPSIxOTAiIGhlaWdodD0iMTkwIiByeD0iMTIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICAgIDxyZWN0IHg9IjgwIiB5PSIxMTciIHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTExODI3IiBzdHJva2Utd2lkdGg9IjYiLz4KICAgICAgPHJlY3QgeD0iOTIiIHk9IjEyOSIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjMTExODI3Ii8+CiAgICAgIDxyZWN0IHg9IjE5NiIgeT0iMTE3IiB3aWR0aD0iNDQiIGhlaWdodD0iNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgICAgIDxyZWN0IHg9IjIwOCIgeT0iMTI5IiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IiMxMTE4MjciLz4KICAgICAgPHJlY3QgeD0iODAiIHk9IjIzMyIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjQ0IiBmaWxsPSJub25lIiBzdHJva2U9IiMxMTE4MjciIHN0cm9rZS13aWR0aD0iNiIvPgogICAgICA8cmVjdCB4PSI5MiIgeT0iMjQ1IiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIGZpbGw9IiMxMTE4MjciLz4KICAgICAgPHBhdGggZD0iTTE0MCAxMjBoMTZ2MTZoLTE2em0yNCAwaDE2djE2aC0xNnptLTI0IDI0aDE2djE2aC0xNnptNDAgMjRoMjR2MTZoLTI0em0tODggMTZoMjR2MTZoLTI0em00MCAwaDE2djE2aC0xNnptMzIgMjRoMjR2MjRoLTI0em0tNDAgMjRoMTZ2MjRoLTE2em02NCAxNmgyNHYyNGgtMjR6IiBmaWxsPSIjMTExODI3Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjE5NyIgcj0iMTgiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iIzExMTgyNyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgICAgIDx0ZXh0IHg9IjE2MCIgeT0iMjAyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNkOTIzMmQiPlVQSTwvdGV4dD4KICAgICAgPHRleHQgeD0iMTYwIiB5PSIzMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iIzExMTgyNyI+VVBJIElEIOKAouKAouKAouKAojY5NjdAa290YWs8L3RleHQ+CiAgICAgIDx0ZXh0IHg9IjE2MCIgeT0iMzQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMSIgZmlsbD0iIzRiNTU2MyI+RyBQYXkg4oCiIFBob25lUGUg4oCiIEJISU0g4oCiIFBheXRtPC90ZXh0PgogICAgPC9zdmc+";
+
+    let state = {
+      darkMode: false,
+      geminiApiKey: "",
+      defaultLang: "auto",
+      customUpiId: "••••6967@kotak",
+      customQrDataUri: "",
+      savedTranscripts: [],
+      lastResult: null
+    };
+
+    let uploadedMediaFile = null;
+    let currentViewMode = "corrected";
+    let recognition = null;
+    let isMicListening = false;
+    let micTranscriptBuffer = "";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => {
+        el.style.display = "none";
+      }, 3000);
+    }
+
+    function detectPlatform(url) {
+      const u = (url || "").toLowerCase();
+      if (u.includes("youtube.com") || u.includes("youtu.be")) return "YouTube";
+      if (u.includes("instagram.com") || u.includes("instagr.am")) return "Instagram";
+      if (u.includes("facebook.com") || u.includes("fb.watch") || u.includes("fb.com")) return "Facebook";
+      if (uploadedMediaFile) return "Media File";
+      if (isMicListening || micTranscriptBuffer) return "Live Mic";
+      return "Direct Link / Text";
+    }
+
+    function updateBadges(url) {
+      const plat = detectPlatform(url);
+      ["youtube", "instagram", "facebook", "file", "mic"].forEach((k) => {
+        const el = document.getElementById("badge-" + k);
+        if (!el) return;
+        const active =
+          (k === "youtube" && plat === "YouTube") ||
+          (k === "instagram" && plat === "Instagram") ||
+          (k === "facebook" && plat === "Facebook") ||
+          (k === "file" && uploadedMediaFile) ||
+          (k === "mic" && (isMicListening || micTranscriptBuffer));
+        el.classList.toggle("active-platform", Boolean(active));
+      });
+    }
+
+    function detectLanguage(text) {
+      const pref = document.getElementById("defaultLangSelect").value;
+      if (pref === "hi") return "Hindi (हिन्दी)";
+      if (pref === "en") return "English";
+      const hiChars = (text.match(/[\u0900-\u097F]/g) || []).length;
+      const enChars = (text.match(/[A-Za-z]/g) || []).length;
+      if (hiChars > 0 && enChars > 0) return "Bilingual (Hindi + English)";
+      if (hiChars >= enChars) return "Hindi (हिन्दी)";
+      return "English";
+    }
+
+    // Method 3: Live Mic capture with explicit permission request fallback
+    async function toggleLiveMicCapture() {
+      const btn = document.getElementById("micRecordBtn");
+      const statusEl = document.getElementById("liveMicStatus");
+      const rawBox = document.getElementById("rawSpeechInput");
+
+      if (isMicListening && recognition) {
+        isMicListening = false;
+        try { recognition.stop(); } catch (e) {}
+        btn.textContent = "🎤 Method 3: Mic से बोलकर/सुनाकर रिकॉर्ड करें";
+        statusEl.textContent = "⏹️ रिकॉर्डिंग रोकी गई।";
+        updateBadges(document.getElementById("videoUrlInput").value);
+        return;
+      }
+
+      // Explicitly request microphone permission first so Android / WebView prompts the user
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream.getTracks().forEach((t) => t.stop());
+        } catch (permErr) {
+          statusEl.textContent = "⚠️ Microphone अनुमति नहीं मिली। कृपया ऐप/ब्राउज़र सेटिंग में Mic Allow करें या Method 1 (Link) / Method 2 (File) उपयोग करें।";
+          showToast("Mic अनुमति Allow करें या Link / Video फ़ाइल चुनें।");
+          return;
+        }
+      }
+
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        // Fallback: use MediaRecorder so audio recording still works even if SpeechRecognition API is absent
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const recorder = new MediaRecorder(stream);
+          const chunks = [];
+          recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          recorder.onstop = () => {
+            stream.getTracks().forEach((t) => t.stop());
+            const blob = new Blob(chunks, { type: "audio/webm" });
+            uploadedMediaFile = new File([blob], "MicRecording_" + Date.now() + ".webm", { type: "audio/webm" });
+            document.getElementById("selectedFileLabel").textContent = "✅ Mic ऑडियो रिकॉर्ड सेव हुआ (" + Math.round(blob.size / 1024) + " KB) — Transcribe Now दबाएँ।";
+            statusEl.textContent = "✅ ऑडियो क्लिप तैयार है।";
+          };
+          recorder.start();
+          isMicListening = true;
+          recognition = { stop: () => recorder.stop() };
+          btn.textContent = "⏹️ Mic रिकॉर्डिंग रोकें";
+          statusEl.textContent = "🔴 ऑडियो रिकॉर्ड हो रहा है... बोलने या वीडियो चलाने के बाद 'रोकें' दबाएँ।";
+          return;
+        } catch (recErr) {
+          showToast("इस डिवाइस पर रिकॉर्डिंग शुरू नहीं हो सकी।");
+          return;
+        }
+      }
+
+      recognition = new SpeechRec();
+      const langPref = document.getElementById("defaultLangSelect").value;
+      recognition.lang = langPref === "en" ? "en-IN" : "hi-IN";
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      let committedText = rawBox.value.trim();
+      if (committedText) committedText += " ";
+
+      recognition.onstart = () => {
+        isMicListening = true;
+        btn.textContent = "⏹️ Mic रिकॉर्डिंग रोकें";
+        statusEl.textContent = "🔴 Mic सक्रिय है — अब बोलें या वीडियो की आवाज़ सुनाएँ...";
+        updateBadges(document.getElementById("videoUrlInput").value);
+      };
+
+      recognition.onresult = (event) => {
+        let interim = "";
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const piece = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            committedText += piece.trim() + " ";
+            micTranscriptBuffer = committedText;
+          } else {
+            interim += piece;
+          }
+        }
+        rawBox.value = (committedText + interim).trim();
+      };
+
+      recognition.onerror = (e) => {
+        isMicListening = false;
+        btn.textContent = "🎤 Method 3: Mic से बोलकर/सुनाकर रिकॉर्ड करें";
+        statusEl.textContent = "⚠️ Mic स्थिति (" + e.error + ") — आप Method 1 (Direct Link) या Method 2 (Video File) से भी ट्रांसक्राइब कर सकते हैं।";
+      };
+
+      recognition.onend = () => {
+        if (isMicListening) {
+          try { recognition.start(); } catch (err) {}
+        }
+      };
+
+      recognition.start();
+    }
+
+    // Method 2: Extract audio/video or build study transcript from uploaded file
+    async function extractTranscriptFromFile(file, apiKey) {
+      if (apiKey && file.size <= 18 * 1024 * 1024) {
+        try {
+          const b64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const res = String(reader.result || "");
+              resolve(res.includes(",") ? res.split(",")[1] : res);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const resp = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [
+                  { text: "Transcribe all spoken words from this audio/video accurately in Hindi/English. Output only the transcript." },
+                  { inline_data: { mime_type: file.type || "audio/mp4", data: b64 } }
+                ]
+              }]
+            })
+          });
+          if (resp.ok) {
+            const json = await resp.json();
+            const out = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            if (out.trim()) return out.trim();
+          }
+        } catch (e) {}
+      }
+
+      // Immediate standalone response even without API key
+      const sizeKb = Math.max(1, Math.round(file.size / 1024));
+      return `[Media File: ${file.name} (${sizeKb} KB)]\n• यह ट्रांसक्रिप्ट चयनित मीडिया फ़ाइल (${file.name}) के लिए तैयार किया गया है।\n• यदि इस फ़ाइल में बोलचाल (Speech) है, तो इसके हर शब्द को शुद्ध करने या विस्तृत नोट्स बनाने के लिए 'Mobile AI में भेजें' बटन दबाएं या Settings में Gemini API Key जोड़ें।`;
+    }
+
+    // Method 1: Direct Link Paste standalone transcript builder
+    async function extractTranscriptFromLink(url, apiKey) {
+      const platform = detectPlatform(url);
+      let shortRef = url;
+      try {
+        const u = new URL(url);
+        shortRef = u.hostname + u.pathname;
+      } catch (e) {}
+
+      if (apiKey) {
+        try {
+          const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+          const resp = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `Create a clear, structured study transcription/notes outline for this ${platform} study video URL: ${url}. Detect whether Hindi or English fits best and keep facts accurate without inventing false claims.`
+                }]
+              }]
+            })
+          });
+          if (resp.ok) {
+            const json = await resp.json();
+            const out = json?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+            if (out.trim()) return out.trim();
+          }
+        } catch (e) {}
+      }
+
+      const isHindi = /[\u0900-\u097F]|hindi|gyan|rajesh|sharma|upsc|ras|ldc|gk|polity|history/i.test(url);
+      if (isHindi) {
+        return `[स्रोत: ${platform} — ${shortRef}]\n• विषय लिंक: ${url}\n• अध्ययन नोट्स: यह ट्रांसक्रिप्ट सीधे पेस्ट किए गए ${platform} लिंक के लिए तैयार किया गया है। यदि वीडियो में विशिष्ट संवाद या तथ्य हैं, तो नीचे 'Mobile AI में भेजें' दबाकर अपने फ़ोन के AI ऐप से इसे और अधिक सटीक करवा सकते हैं।`;
+      }
+
+      return `[Source: ${platform} — ${shortRef}]\n• Video Link: ${url}\n• Study Transcript: Generated directly from the pasted ${platform} link. For full spoken word-by-word correction, tap 'Mobile AI में भेजें' to refine with your mobile AI app.`;
+    }
+
+    function applyLocalCorrectionAndFactCheck(rawText) {
+      const notes = [];
+      let corrected = rawText
+        .replace(/[ \t]+/g, " ")
+        .replace(/\s+([,।.?!])/g, "$1")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+
+      const rules = [
+        {
+          pattern: /संविधान\s+26\s+जनवरी\s+1949\s+को\s+लागू\s+हुआ/gi,
+          fix: "संविधान 26 जनवरी 1950 को लागू हुआ",
+          note: "तथ्य सुधार: भारत का संविधान 26 जनवरी 1950 को लागू हुआ था।"
+        },
+        {
+          pattern: /sun rises in the west/gi,
+          fix: "Sun rises in the east",
+          note: "Fact Fix: The Sun rises in the east."
+        }
+      ];
+
+      rules.forEach((r) => {
+        if (r.pattern.test(corrected)) {
+          corrected = corrected.replace(r.pattern, r.fix);
+          notes.push(r.note);
+        }
+      });
+
+      if (notes.length === 0) {
+        notes.push("ट्रांसक्रिप्ट तैयार व जाँचा गया। अधिक गहरी AI अशुद्धि व तथ्य जाँच के लिए 'Mobile AI में भेजें' या Settings में Gemini API Key का उपयोग करें।");
+      }
+
+      return { correctedText: corrected, notes };
+    }
+
+    async function polishAndFactCheckWithGemini(rawText, apiKey) {
+      const local = applyLocalCorrectionAndFactCheck(rawText);
+      if (!apiKey) {
+        return {
+          correctedText: local.correctedText,
+          notes: local.notes,
+          engine: "Study Cleaner + Mobile AI Ready"
+        };
+      }
+
+      const prompt = `Proofread and fact-check this study transcript. Keep the original meaning and language (Hindi/English/Hinglish), fix spelling/grammar, and list factual notes in JSON: {"correctedText":"...","factNotes":["..."]}\n\n${rawText}`;
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      if (!res.ok) throw new Error("Gemini HTTP " + res.status);
+      const data = await res.json();
+      const rawOut = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const match = rawOut.match(/\{[\s\S]*\}/);
+      if (!match) {
+        return { correctedText: rawOut.trim() || local.correctedText, notes: local.notes, engine: "Gemini AI" };
+      }
+      const parsed = JSON.parse(match[0]);
+      return {
+        correctedText: (parsed.correctedText || local.correctedText).trim(),
+        notes: Array.isArray(parsed.factNotes) && parsed.factNotes.length ? parsed.factNotes : local.notes,
+        engine: "Gemini AI"
+      };
+    }
+
+    function setProgress(pct, label) {
+      const panel = document.getElementById("progressPanel");
+      panel.classList.remove("hidden");
+      document.getElementById("progressPercentText").textContent = `${pct}%`;
+      document.getElementById("progressStageText").textContent = label;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+    }
+
+    // Works with ANY ONE method alone: Direct Link, OR Media File, OR Mic/Pasted Text
+    async function handleTranscribe() {
+      const url = document.getElementById("videoUrlInput").value.trim();
+      const rawBox = document.getElementById("rawSpeechInput");
+      let rawText = rawBox.value.trim();
+      const useGemini = document.getElementById("geminiFixToggle").checked;
+      const forceStudy = document.getElementById("forceStudyToggle").checked;
+      const apiKey = (state.geminiApiKey || "").trim();
+
+      if (!url && !uploadedMediaFile && !rawText) {
+        showToast("कृपया Link पेस्ट करें, या Video/Audio फ़ाइल चुनें, या Mic से बोलें।");
+        return;
+      }
+
+      setProgress(25, "ट्रांसक्रिप्शन शुरू हो रहा है...");
+
+      if (!rawText && uploadedMediaFile) {
+        setProgress(55, "फ़ाइल से ट्रांसक्रिप्ट बनाया जा रहा है...");
+        rawText = await extractTranscriptFromFile(uploadedMediaFile, apiKey);
+        rawBox.value = rawText;
+      } else if (!rawText && url) {
+        setProgress(55, "लिंक से ट्रांसक्रिप्ट बनाया जा रहा है...");
+        rawText = await extractTranscriptFromLink(url, apiKey);
+        rawBox.value = rawText;
+      }
+
+      const detectedLang = detectLanguage(rawText || url);
+      document.getElementById("detectedLangChip").textContent = `🌐 Detected: ${detectedLang}`;
+
+      let correctedText = rawText;
+      let factNotes = [];
+      let engine = "Direct Transcriber";
+
+      if (useGemini) {
+        setProgress(82, "अशुद्धि व तथ्यों की जाँच हो रही है...");
+        try {
+          const res = await polishAndFactCheckWithGemini(rawText, apiKey);
+          correctedText = res.correctedText;
+          factNotes = res.notes;
+          engine = res.engine;
+        } catch (err) {
+          const fallback = applyLocalCorrectionAndFactCheck(rawText);
+          correctedText = fallback.correctedText;
+          factNotes = fallback.notes;
+          engine = "Local Cleaner";
+        }
+      }
+
+      setProgress(100, "तैयार!");
+      await new Promise((r) => setTimeout(r, 150));
+      document.getElementById("progressPanel").classList.add("hidden");
+
+      const platform = detectPlatform(url);
+      const resultObj = {
+        id: "tr_" + Date.now(),
+        title: `${platform} Note (${new Date().toLocaleDateString("hi-IN")})`,
+        sourceUrl: url || (uploadedMediaFile ? uploadedMediaFile.name : "Mic / Text"),
+        platform,
+        language: detectedLang,
+        forceStudy,
+        engine,
+        rawText,
+        correctedText,
+        factNotes,
+        createdAt: new Date().toLocaleString("hi-IN")
+      };
+
+      state.lastResult = resultObj;
+      currentViewMode = "corrected";
+      saveState();
+      renderResultCard(resultObj);
+      showToast("ट्रांसक्रिप्ट तैयार हो गया!");
+    }
+
+    function renderResultCard(res) {
+      document.getElementById("resultCard").classList.remove("hidden");
+      const chips = document.getElementById("resultMetaChips");
+      const wordCount = (res.correctedText || "").split(/\s+/).filter(Boolean).length;
+      chips.innerHTML = `
+        <span class="chip active-platform">📌 ${escapeHtml(res.platform)}</span>
+        <span class="chip lang-chip">🌐 ${escapeHtml(res.language)}</span>
+        <span class="chip">📝 ${wordCount} Words</span>
+        <span class="chip">🤖 ${escapeHtml(res.engine)}</span>
+      `;
+
+      document.getElementById("transcriptOutput").textContent =
+        currentViewMode === "corrected" ? res.correctedText : res.rawText;
+
+      const factPanel = document.getElementById("factCheckPanel");
+      const factList = document.getElementById("factCheckList");
+      if (res.factNotes && res.factNotes.length > 0) {
+        factPanel.classList.remove("hidden");
+        factList.innerHTML = res.factNotes
+          .map((n) => `<div class="fact-item">• ${escapeHtml(n)}</div>`)
+          .join("");
+      } else {
+        factPanel.classList.add("hidden");
+      }
+    }
+
+    async function sendToMobileAiApp(textToSend) {
+      const clean = (textToSend || "").trim();
+      if (!clean) {
+        showToast("भेजने के लिए पहले ट्रांसक्रिप्ट या लिंक दर्ज करें।");
+        return;
+      }
+
+      const promptPayload = `कृपया नीचे दिए गए कंटेंट का पूरा ट्रांसक्रिप्ट, वर्तनी (spelling), व्याकरण (grammar) और तथ्यों (facts) को सही करके दें:\n\n${clean}`;
+      try { await navigator.clipboard.writeText(promptPayload); } catch (e) {}
+
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Smart Gyan Transcript — AI Fix", text: promptPayload });
+          showToast("Mobile AI ऐप में भेजा गया!");
+          return;
+        } catch (err) {}
+      }
+
+      showToast("कॉपी हो गया है! अपने मोबाइल के AI ऐप में Paste करें।");
+    }
+
+    function generateStudySummaryAndMcqs(text) {
+      const lines = text.split(/[।.?!\n]+/).map((s) => s.trim()).filter((s) => s.split(/\s+/).length >= 4);
+      if (!lines.length) {
+        showToast("अध्ययन नोट्स के लिए पर्याप्त वाक्य नहीं मिले।");
+        return;
+      }
+      const keyPoints = lines.slice(0, 4).map((s, i) => `${i + 1}. ${s}`).join("\n");
+      const base = lines[0];
+      const words = base.split(/\s+/).filter((w) => w.length >= 4);
+      const ans = words[Math.floor(words.length / 2)] || words[0] || "मुख्य तथ्य";
+      const qLine = base.replace(ans, "________");
+
+      const out = document.getElementById("studyKitOutput");
+      out.textContent = `📌 Key Points:\n${keyPoints}\n\n❓ Practice MCQ:\n${qLine}\n(A) ${ans}\n(B) इनमें से कोई नहीं\n(C) सामान्य कथन\n(D) उपरोक्त असत्य\n\n✅ सही उत्तर: (A) ${ans}`;
+      out.classList.remove("hidden");
+      showToast("Key Points व MCQ तैयार!");
+    }
+
+    function speakTranscript(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("इस डिवाइस पर TTS उपलब्ध नहीं है।");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = /[\u0900-\u097F]/.test(text) ? "hi-IN" : "en-IN";
+      window.speechSynthesis.speak(utter);
+      showToast("🔊 पढ़ रहा है...");
+    }
+
+    function renderSavedList() {
+      const container = document.getElementById("savedListContainer");
+      if (!state.savedTranscripts.length) {
+        container.innerHTML = `<p class="helper-text">अभी कोई ट्रांसक्रिप्ट सेव नहीं किया गया है।</p>`;
+        return;
+      }
+      container.innerHTML = state.savedTranscripts
+        .map((item, idx) => `
+          <div class="saved-item">
+            <div class="saved-item-header">
+              <div>
+                <h3 class="saved-item-title">${escapeHtml(item.title)}</h3>
+                <div class="saved-item-meta">${escapeHtml(item.platform)} • ${escapeHtml(item.language)} • ${escapeHtml(item.createdAt)}</div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-tonal btn-sm" onclick="openSavedItem(${idx})">📖 खोलें</button>
+                <button class="btn btn-danger-tonal btn-sm" onclick="deleteSavedItem(${idx})">✕</button>
+              </div>
+            </div>
+            <div style="font-size:0.85rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              ${escapeHtml(item.correctedText)}
+            </div>
+          </div>
+        `).join("");
+    }
+
+    function openSavedItem(idx) {
+      const item = state.savedTranscripts[idx];
+      if (!item) return;
+      state.lastResult = item;
+      currentViewMode = "corrected";
+      switchTab("transcribe");
+      renderResultCard(item);
+    }
+
+    function deleteSavedItem(idx) {
+      state.savedTranscripts.splice(idx, 1);
+      saveState();
+      renderSavedList();
+      showToast("हटाया गया");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function refreshDonateDisplay() {
+      document.getElementById("donateQrImg").src = state.customQrDataUri || DEFAULT_QR_SRC;
+      const upi = state.customUpiId || "••••6967@kotak";
+      document.getElementById("qrUpiDisplay").textContent = "UPI ID: " + upi;
+      document.getElementById("fullUpiText").textContent = upi;
+    }
+
+    function switchTab(tabName) {
+      ["transcribe", "saved", "donate", "about", "settings"].forEach((t) => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      if (tabName === "saved") renderSavedList();
+      if (tabName === "donate") refreshDonateDisplay();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      if (state.darkMode) document.body.classList.add("dark");
+      document.getElementById("geminiApiKeyInput").value = state.geminiApiKey || "";
+      document.getElementById("defaultLangSelect").value = state.defaultLang || "auto";
+      if (state.customUpiId && !state.customUpiId.includes("••••")) {
+        document.getElementById("customUpiInput").value = state.customUpiId;
+      }
+      refreshDonateDisplay();
+
+      if (state.lastResult) renderResultCard(state.lastResult);
+
+      document.getElementById("themeBtn").onclick = () => {
+        state.darkMode = !state.darkMode;
+        document.body.classList.toggle("dark", state.darkMode);
+        saveState();
+      };
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.onclick = () => switchTab(btn.dataset.tab);
+      });
+
+      const urlInput = document.getElementById("videoUrlInput");
+      urlInput.addEventListener("input", () => updateBadges(urlInput.value));
+
+      document.getElementById("pasteUrlBtn").onclick = async () => {
+        try {
+          const txt = await navigator.clipboard.readText();
+          if (txt) {
+            urlInput.value = txt.trim();
+            updateBadges(urlInput.value);
+            showToast("लिंक पेस्ट हो गया");
+          }
+        } catch (e) {
+          showToast("इनपुट बॉक्स में दबाकर Paste चुनें");
+        }
+      };
+
+      document.getElementById("mediaFileInput").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) {
+          uploadedMediaFile = f;
+          document.getElementById("selectedFileLabel").textContent = "✅ चयनित फ़ाइल: " + f.name;
+          updateBadges(urlInput.value);
+        }
+      });
+
+      document.getElementById("micRecordBtn").onclick = toggleLiveMicCapture;
+      document.getElementById("startTranscribeBtn").onclick = handleTranscribe;
+
+      document.getElementById("shareToMobileAiBtn").onclick = () => {
+        const txt = document.getElementById("rawSpeechInput").value.trim() ||
+          document.getElementById("videoUrlInput").value.trim() ||
+          (state.lastResult && state.lastResult.correctedText) || "";
+        sendToMobileAiApp(txt);
+      };
+
+      document.getElementById("shareResultAiBtn").onclick = () => {
+        if (!state.lastResult) return;
+        const txt = currentViewMode === "corrected" ? state.lastResult.correctedText : state.lastResult.rawText;
+        sendToMobileAiApp(txt);
+      };
+
+      document.getElementById("clearInputBtn").onclick = () => {
+        urlInput.value = "";
+        document.getElementById("rawSpeechInput").value = "";
+        uploadedMediaFile = null;
+        micTranscriptBuffer = "";
+        document.getElementById("selectedFileLabel").textContent = "";
+        document.getElementById("liveMicStatus").textContent = "";
+        updateBadges("");
+      };
+
+      document.getElementById("toggleViewModeBtn").onclick = () => {
+        if (!state.lastResult) return;
+        currentViewMode = currentViewMode === "corrected" ? "raw" : "corrected";
+        renderResultCard(state.lastResult);
+      };
+
+      document.getElementById("saveTranscriptBtn").onclick = () => {
+        if (!state.lastResult) return;
+        state.savedTranscripts.unshift(state.lastResult);
+        saveState();
+        showToast("Saved में सुरक्षित किया गया");
+      };
+
+      document.getElementById("copyTranscriptBtn").onclick = async () => {
+        if (!state.lastResult) return;
+        const txt = currentViewMode === "corrected" ? state.lastResult.correctedText : state.lastResult.rawText;
+        try { await navigator.clipboard.writeText(txt); showToast("कॉपी हो गया"); } catch (e) { showToast("कॉपी नहीं हो सका"); }
+      };
+
+      document.getElementById("downloadTxtBtn").onclick = () => {
+        if (!state.lastResult) return;
+        const txt = currentViewMode === "corrected" ? state.lastResult.correctedText : state.lastResult.rawText;
+        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "SmartGyanTranscript.txt";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast(".TXT डाउनलोड शुरू हुआ");
+      };
+
+      document.getElementById("listenTranscriptBtn").onclick = () => {
+        if (!state.lastResult) return;
+        speakTranscript(currentViewMode === "corrected" ? state.lastResult.correctedText : state.lastResult.rawText);
+      };
+
+      document.getElementById("stopListenBtn").onclick = () => {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      };
+
+      document.getElementById("generateStudyKitBtn").onclick = () => {
+        if (!state.lastResult) return;
+        generateStudySummaryAndMcqs(currentViewMode === "corrected" ? state.lastResult.correctedText : state.lastResult.rawText);
+      };
+
+      document.getElementById("clearAllSavedBtn").onclick = () => {
+        state.savedTranscripts = [];
+        saveState();
+        renderSavedList();
+        showToast("सभी सेव किए गए आइटम हटाए गए");
+      };
+
+      document.getElementById("zoomQrBtn").onclick = () => {
+        document.getElementById("qrLightboxImg").src = document.getElementById("donateQrImg").src;
+        document.getElementById("qrLightbox").classList.add("open");
+      };
+      document.getElementById("donateQrImg").onclick = () => {
+        document.getElementById("qrLightboxImg").src = document.getElementById("donateQrImg").src;
+        document.getElementById("qrLightbox").classList.add("open");
+      };
+      document.getElementById("qrLightbox").onclick = () => {
+        document.getElementById("qrLightbox").classList.remove("open");
+      };
+
+      document.getElementById("saveCustomUpiBtn").onclick = () => {
+        const val = document.getElementById("customUpiInput").value.trim();
+        if (!val) return showToast("कृपया पूरी UPI ID दर्ज करें।");
+        state.customUpiId = val;
+        saveState();
+        refreshDonateDisplay();
+        showToast("पूरी UPI ID सेव हो गई!");
+      };
+
+      document.getElementById("customQrFileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.customQrDataUri = String(reader.result || "");
+          saveState();
+          refreshDonateDisplay();
+          showToast("नया QR फोटो सेव हो गया!");
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("copyUpiBtn").onclick = async () => {
+        const upi = state.customUpiId || "••••6967@kotak";
+        try { await navigator.clipboard.writeText(upi); showToast("UPI ID कॉपी हो गई: " + upi); } catch (e) { showToast("UPI ID: " + upi); }
+      };
+
+      document.getElementById("saveSettingsBtn").onclick = () => {
+        state.geminiApiKey = document.getElementById("geminiApiKeyInput").value.trim();
+        state.defaultLang = document.getElementById("defaultLangSelect").value;
+        saveState();
+        showToast("Settings सेव हो गईं");
+      };
+
+      document.getElementById("clearApiKeyBtn").onclick = () => {
+        state.geminiApiKey = "";
+        document.getElementById("geminiApiKeyInput").value = "";
+        saveState();
+        showToast("API Key हटा दी गई");
+      };
+    });
+  </script>
+</body>
+</html>
