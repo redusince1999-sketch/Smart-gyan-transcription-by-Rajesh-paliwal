@@ -1,0 +1,8 @@
+{
+  "appId": "com.rajeshpaliwal.smartgyantranscription",
+  "appName": "Smart gyan transcription by Rajesh paliwal",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

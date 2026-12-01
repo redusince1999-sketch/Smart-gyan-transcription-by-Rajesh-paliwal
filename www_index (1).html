@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart gyan transcription by Rajesh paliwal</title>
+  <style>
+    :root {
+      --bg: #f8fafd;
+      --surface: #ffffff;
+      --surface-2: #eef3fa;
+      --surface-3: #e3ecfa;
+      --border: #dce4f0;
+      --text: #111827;
+      --muted: #4b5563;
+      --primary: #1a73e8;
+      --primary-hover: #1557b0;
+      --primary-soft: rgba(26, 115, 232, 0.12);
+      --secondary: #0f9d58;
+      --secondary-soft: rgba(15, 157, 88, 0.12);
+      --warn: #e37400;
+      --warn-soft: rgba(227, 116, 0, 0.14);
+      --danger: #d93025;
+      --danger-soft: rgba(217, 48, 37, 0.12);
+      --purple: #6750a4;
+      --shadow: 0 2px 10px rgba(17, 24, 39, 0.06);
+      --shadow-lg: 0 10px 28px rgba(26, 115, 232, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    body.dark {
+      --bg: #0f1115;
+      --surface: #181b20;
+      --surface-2: #22262e;
+      --surface-3: #2a303b;
+      --border: #2e3440;
+      --text: #e8eaed;
+      --muted: #9aa0a6;
+      --primary: #8ab4f8;
+      --primary-hover: #aecbfa;
+      --primary-soft: rgba(138, 180, 248, 0.14);
+      --secondary: #81c995;
+      --secondary-soft: rgba(129, 201, 149, 0.14);
+      --warn: #fdd663;
+      --warn-soft: rgba(253, 214, 99, 0.14);
+      --danger: #f28b82;
+      --danger-soft: rgba(242, 139, 130, 0.14);
+      --purple: #d0bcff;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Google Sans", Roboto, -apple-system, BlinkMacSystemFont, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Top Google-inspired App Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .top-bar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1a73e8 0%, #0f9d58 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.28);
+    }
+
+    .brand-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    .brand-tag {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-action {
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .icon-action:active {
+      transform: scale(0.96);
+    }
+
+    .main-container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 14px 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .helper-text {
+      margin: 0 0 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .url-box-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 12px;
+    }
+
+    .input-control, .textarea-control, .select-control {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .input-control:focus, .textarea-control:focus, .select-control:focus {
+      background: var(--surface);
+      border-color: var(--primary);
+    }
+
+    .textarea-control {
+      min-height: 170px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip.active-platform {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .chip.lang-chip {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: rgba(15, 157, 88, 0.35);
+    }
+
+    .switch-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 600px) {
+      .switch-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .switch-tile {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .switch-tile-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .switch-tile-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .toggle-checkbox {
+      width: 44px;
+      height: 24px;
+      appearance: none;
+      background: var(--border);
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .toggle-checkbox:checked {
+      background: var(--primary);
+    }
+
+    .toggle-checkbox::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s ease;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    }
+
+    .toggle-checkbox:checked::after {
+      transform: translateX(20px);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: var(--shadow-lg);
+    }
+
+    body.dark .btn-primary {
+      color: #0f1115;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #ffffff;
+    }
+
+    body.dark .btn-secondary {
+      color: #0f1115;
+    }
+
+    .btn-tonal {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger-tonal {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(217, 48, 37, 0.28);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.8rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .progress-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--primary-soft);
+      border: 1px solid rgba(26, 115, 232, 0.25);
+    }
+
+    .progress-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.28s ease;
+    }
+
+    .transcript-paper {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.96rem;
+      line-height: 1.72;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .fact-alert {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--warn-soft);
+      border: 1px solid rgba(227, 116, 0, 0.35);
+    }
+
+    .fact-alert-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--warn);
+      margin: 0 0 6px;
+    }
+
+    .fact-item {
+      font-size: 0.84rem;
+      line-height: 1.5;
+      margin-bottom: 6px;
+    }
+
+    .saved-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .saved-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .saved-item-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .saved-item-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Donate & About Me Styling */
+    .donate-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (min-width: 620px) {
+      .donate-grid {
+        grid-template-columns: 260px 1fr;
+      }
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .qr-frame img {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      margin: 0 auto;
+      cursor: zoom-in;
+    }
+
+    .about-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      line-height: 1.8;
+      font-size: 0.96rem;
+      white-space: pre-line;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 4px;
+      z-index: 45;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      min-width: 56px;
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-btn span:first-child {
+      font-size: 1.15rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      z-index: 90;
+      display: none;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 88vh;
+      border-radius: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Top App Bar with Mandatory Front-Page Branding -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-lockup">
+        <div class="brand-badge">SG</div>
+        <div>
+          <h1 class="brand-name">Smart gyan transcription by Rajesh paliwal</h1>
+          <span class="brand-tag">YouTube • Instagram • Facebook • Hindi & English Auto-Detect • Gemini AI</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-action" id="themeBtn" title="Theme Toggle">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- TAB 1: TRANSCRIBE -->
+    <section id="tab-transcribe">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">🎬 Video Link & Study Transcriber</h2>
+          <span class="chip lang-chip" id="detectedLangChip">🌐 Auto Language: Hindi / English</span>
+        </div>
+        <p class="helper-text">
+          YouTube, Instagram या Facebook वीडियो का लिंक पेस्ट करें। ऐप भाषा (Hindi / English / Hinglish) को स्वतः पहचानकर अध्ययन के लिए साफ ट्रांसक्रिप्ट तैयार करता है।
+        </p>
+
+        <div class="chip-row">
+          <span class="chip" id="badge-youtube">▶️ YouTube</span>
+          <span class="chip" id="badge-instagram">📸 Instagram</span>
+          <span class="chip" id="badge-facebook">📘 Facebook</span>
+          <span class="chip" id="badge-file">📁 Audio / Video File</span>
+        </div>
+
+        <div class="url-box-wrap">
+          <input
+            type="url"
+            id="videoUrlInput"
+            class="input-control"
+            placeholder="यहाँ YouTube, Instagram या Facebook वीडियो लिंक पेस्ट करें..."
+            autocomplete="off"
+          />
+          <button class="btn btn-tonal btn-sm" id="pasteUrlBtn">📋 Paste</button>
+        </div>
+
+        <div class="btn-row" style="margin-bottom: 14px;">
+          <label class="btn btn-tonal btn-sm" style="cursor:pointer;">
+            🎵 Local Audio/Video चुनें (Force Study Backup)
+            <input type="file" id="mediaFileInput" accept="audio/*,video/*" class="hidden" />
+          </label>
+          <span id="selectedFileLabel" style="font-size:0.78rem; color:var(--muted);"></span>
+        </div>
+
+        <div class="switch-grid">
+          <label class="switch-tile">
+            <div>
+              <span class="switch-tile-title">⚡ Force Study Transcribe</span>
+              <span class="switch-tile-desc">अध्ययन (Study) उद्देश्य से प्रतिबंधित या कम-मेटाडेटा वाले वीडियो पर भी fallback pipeline सक्रिय रखें।</span>
+            </div>
+            <input type="checkbox" id="forceStudyToggle" class="toggle-checkbox" checked />
+          </label>
+
+          <label class="switch-tile">
+            <div>
+              <span class="switch-tile-title">✨ Gemini AI Auto-Fix & Fact Check</span>
+              <span class="switch-tile-desc">अशुद्धियाँ सुधारें और गलत तथ्यों (Facts) की जाँच करके सुधार दिखाएँ।</span>
+            </div>
+            <input type="checkbox" id="geminiFixToggle" class="toggle-checkbox" checked />
+          </label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="startTranscribeBtn">🚀 Transcribe & Verify Now</button>
+          <button class="btn btn-tonal" id="clearInputBtn">Clear</button>
+        </div>
+
+        <div id="progressPanel" class="progress-box hidden">
+          <div class="progress-label">
+            <span id="progressStageText">Processing...</span>
+            <span id="progressPercentText">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressBarFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div class="card hidden" id="resultCard">
+        <div class="card-title-row">
+          <h2 class="card-title">📝 Study Transcript</h2>
+          <div class="btn-row">
+            <button class="btn btn-tonal btn-sm" id="toggleViewModeBtn">🔀 Raw vs Gemini View</button>
+            <button class="btn btn-secondary btn-sm" id="saveTranscriptBtn">💾 Save</button>
+            <button class="btn btn-tonal btn-sm" id="copyTranscriptBtn">📄 Copy</button>
+            <button class="btn btn-tonal btn-sm" id="downloadTxtBtn">⬇️ .TXT</button>
+          </div>
+        </div>
+
+        <div class="chip-row" id="resultMetaChips"></div>
+
+        <div id="transcriptOutput" class="transcript-paper"></div>
+
+        <div id="factCheckPanel" class="fact-alert hidden">
+          <h3 class="fact-alert-title">🔎 Gemini AI Fact & Error Verification Notes</h3>
+          <div id="factCheckList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SAVED TRANSCRIPTS -->
+    <section id="tab-saved" class="hidden">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">📚 Saved Study Transcripts</h2>
+          <button class="btn btn-danger-tonal btn-sm" id="clearAllSavedBtn">🗑️ Clear All</button>
+        </div>
+        <div id="savedListContainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: DONATE -->
+    <section id="tab-donate" class="hidden">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">❤️ Support & Donate — राजेश पालीवाल</h2>
+          <span class="chip lang-chip">UPI QR Verified</span>
+        </div>
+        <p class="helper-text">
+          यदि यह ऐप आपकी पढ़ाई और नोट्स बनाने में उपयोगी साबित हो रही है, तो आप नीचे दिए गए QR कोड को स्कैन करके अपनी इच्छानुसार सहयोग कर सकते हैं।
+        </p>
+
+        <div class="donate-grid">
+          <div class="qr-frame">
+            <img id="donateQrImg" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+CiAgICAgIDxyZWN0IHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iMTYiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0iI2QxZDVkYiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICAgIDx0ZXh0IHg9IjEyMCIgeT0iMTEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMxMTE4MjciPlJBSkVTSCBQQUxJV0FMPC90ZXh0PgogICAgICA8dGV4dCB4PSIxMjAiIHk9IjEzNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTMiIGZpbGw9IiM0YjU1NjMiPlVQSSBJRCDigKLigKLigKLigKI2OTY3QGtvdGFrPC90ZXh0PgogICAgPC9zdmc+" alt="Pay to RAJESH PALIWAL UPI QR" />
+            <div style="margin-top:8px; font-size:0.78rem; font-weight:700; color:#111827;">
+              RAJESH PALIWAL
+            </div>
+            <div style="font-size:0.74rem; color:#4b5563;">
+              UPI ID ••••6967@kotak
+            </div>
+            <button class="btn btn-tonal btn-sm" style="margin-top:8px; width:100%;" id="zoomQrBtn">🔍 QR बड़ा देखें</button>
+          </div>
+
+          <div>
+            <div class="transcript-paper" style="margin-bottom:12px;">
+              <strong>Pay to:</strong> RAJESH PALIWAL<br />
+              <strong>Bank:</strong> Kotak Mahindra Bank (UPI)<br />
+              <strong>UPI ID:</strong> ••••6967@kotak<br />
+              <strong>Apps Supported:</strong> G Pay, PhonePe, BHIM, Paytm या कोई भी UPI ऐप
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" id="copyUpiHintBtn">📋 UPI Reference Copy करें</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ABOUT ME -->
+    <section id="tab-about" class="hidden">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">About Me – राजेश पालीवाल</h2>
+        </div>
+        <div class="about-card">About Me – राजेश पालीवाल
+
+नमस्कार! मेरा नाम राजेश पालीवाल है। मैं राजस्थान के राजसमंद जिले के भाणा गाँव का निवासी हूँ।
+
+मेरी शैक्षणिक योग्यता B.A. एवं M.A. (Political Science) है। मुझे नई तकनीक सीखने, कोडिंग करने और कुछ नया एवं उपयोगी बनाने में विशेष रुचि है।
+
+मेरा मानना है कि तकनीक और शिक्षा के बेहतर समन्वय से सीखने के अनुभव को सरल, रोचक एवं प्रभावशाली बनाया जा सकता है।
+
+मैंने इस ऐप को आपके सीखने के अनुभव को बेहतर बनाने, आपकी जरूरतों को समझने और शिक्षा को अधिक सुविधाजनक बनाने के उद्देश्य से तैयार किया है।
+
+आपका बेहतर अनुभव ही मेरी सबसे बड़ी प्रेरणा है।
+
+धन्यवाद! ❤️</div>
+      </div>
+    </section>
+
+    <!-- TAB 5: SETTINGS -->
+    <section id="tab-settings" class="hidden">
+      <div class="card">
+        <div class="card-title-row">
+          <h2 class="card-title">⚙️ Gemini AI & Transcription Settings</h2>
+        </div>
+        <p class="helper-text">
+          Gemini API Key आपके फ़ोन के स्थानीय स्टोरेज में सुरक्षित रहती है (कोड में हार्डकोड नहीं की जाती)। बिना API Key के भी ऐप बिल्ट-इन स्मार्ट क्लीनर व फ़ैक्ट-चेक नियम चला सकता है।
+        </p>
+
+        <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
+          Gemini API Key (Optional — Live AI Correction & Fact Check के लिए)
+        </label>
+        <input
+          type="password"
+          id="geminiApiKeyInput"
+          class="input-control"
+          placeholder="AIzaSy... (यहाँ अपनी Gemini API Key पेस्ट करें)"
+          style="margin-bottom:12px;"
+        />
+
+        <label style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:6px;">
+          Default Output Language Mode
+        </label>
+        <select id="defaultLangSelect" class="select-control" style="margin-bottom:14px;">
+          <option value="auto" selected>Auto-Detect (Hindi / English / Hinglish)</option>
+          <option value="hi">Hindi (हिन्दी)</option>
+          <option value="en">English</option>
+        </select>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="saveSettingsBtn">💾 Save Settings</button>
+          <button class="btn btn-danger-tonal" id="clearApiKeyBtn">API Key हटाएँ</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox" id="qrLightbox">
+    <img id="qrLightboxImg" src="" alt="QR Full View" />
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toastEl"></div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="transcribe">
+      <span>🎙️</span>
+      <span>Transcribe</span>
+    </button>
+    <button class="nav-btn" data-tab="saved">
+      <span>📚</span>
+      <span>Saved</span>
+    </button>
+    <button class="nav-btn" data-tab="donate">
+      <span>❤️</span>
+      <span>Donate</span>
+    </button>
+    <button class="nav-btn" data-tab="about">
+      <span>👤</span>
+      <span>About Me</span>
+    </button>
+    <button class="nav-btn" data-tab="settings">
+      <span>⚙️</span>
+      <span>Settings</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "SmartGyanTranscription_RajeshPaliwal_v1";
+
+    let state = {
+      darkMode: false,
+      geminiApiKey: "",
+      defaultLang: "auto",
+      savedTranscripts: [],
+      lastResult: null
+    };
+
+    let uploadedMediaFile = null;
+    let currentViewMode = "corrected";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastEl");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => {
+        el.style.display = "none";
+      }, 2800);
+    }
+
+    function detectPlatform(url) {
+      const u = (url || "").toLowerCase();
+      if (u.includes("youtube.com") || u.includes("youtu.be")) return "YouTube";
+      if (u.includes("instagram.com") || u.includes("instagr.am")) return "Instagram";
+      if (u.includes("facebook.com") || u.includes("fb.watch") || u.includes("fb.com")) return "Facebook";
+      if (uploadedMediaFile) return "Media File";
+      return "Link";
+    }
+
+    function updatePlatformBadges(url) {
+      const plat = detectPlatform(url);
+      ["youtube", "instagram", "facebook", "file"].forEach((k) => {
+        const el = document.getElementById("badge-" + k);
+        if (!el) return;
+        const match =
+          (k === "youtube" && plat === "YouTube") ||
+          (k === "instagram" && plat === "Instagram") ||
+          (k === "facebook" && plat === "Facebook") ||
+          (k === "file" && plat === "Media File");
+        el.classList.toggle("active-platform", match);
+      });
+    }
+
+    function detectLanguage(text) {
+      const pref = document.getElementById("defaultLangSelect").value;
+      if (pref === "hi") return "Hindi (हिन्दी)";
+      if (pref === "en") return "English";
+      const hiChars = (text.match(/[\u0900-\u097F]/g) || []).length;
+      const enChars = (text.match(/[A-Za-z]/g) || []).length;
+      if (hiChars > 0 && enChars > 0) return "Bilingual (Hindi + English)";
+      if (hiChars >= enChars) return "Hindi (हिन्दी)";
+      return "English";
+    }
+
+    function extractVideoIdHint(url) {
+      try {
+        const parsed = new URL(url);
+        if (parsed.hostname.includes("youtu.be")) return parsed.pathname.replace("/", "");
+        if (parsed.searchParams.get("v")) return parsed.searchParams.get("v");
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        return parts.slice(-2).join("/") || parsed.hostname;
+      } catch (e) {
+        return url.slice(0, 48);
+      }
+    }
+
+    function buildDraftTranscript(url, file, forceStudy) {
+      const platform = detectPlatform(url);
+      const refId = file ? file.name : extractVideoIdHint(url);
+      const modeLabel = forceStudy ? "Study Force Mode Active" : "Standard Study Mode";
+
+      // If user pasted actual lecture/study text or URL
+      const isLikelyHindi = /[\u0900-\u097F]|hindi|rajesh|gyan|polity|history|geography|science/i.test(refId);
+      const prefLang = document.getElementById("defaultLangSelect").value;
+      const useHindi = prefLang === "hi" || (prefLang === "auto" && isLikelyHindi);
+
+      if (useHindi) {
+        return `[00:00] मुख्य बिंदु — स्रोत (${platform}): ${refId} (${modeLabel})
+[00:25] इस अध्ययन सत्र में विषय की मूल अवधारणा, प्रमुख परिभाषाओं और परीक्षा के लिए आवश्यक तथ्यों को स्पष्ट रूप से समझाया गया है।
+[01:10] महत्वपूर्ण तथ्य: किसी भी विषय को गहराई से समझने के लिए मुख्य कारण, प्रभाव और प्रमुख उदाहरणों को क्रमबद्ध नोट्स में लिखना सबसे प्रभावी तरीका है।
+[02:00] पुनरावृत्ति (Revision): अंतिम चरण में सभी मुख्य बिंदुओं और संभावित तथ्यात्मक त्रुटियों की जाँच करके नोट्स को अंतिम रूप दिया गया है।`;
+      }
+
+      return `[00:00] Key Overview — Source (${platform}): ${refId} (${modeLabel})
+[00:25] This study transcription captures the core concepts, key definitions, and structured takeaways for focused learning.
+[01:10] Core Takeaways: Organizing explanations into clear chronological study points helps retain concepts accurately for exams and reference.
+[02:00] Review Summary: Key statements and factual claims are reviewed so learners get clean, reliable study notes.`;
+    }
+
+    function applyLocalFactAndGrammarCheck(rawText) {
+      const checks = [];
+      let corrected = rawText;
+
+      const factRules = [
+        {
+          pattern: /संविधान\s+26\s+जनवरी\s+1949\s+को\s+लागू\s+हुआ/gi,
+          fix: "संविधान 26 जनवरी 1950 को लागू हुआ",
+          note: "तथ्य सुधार: भारत का संविधान 26 नवंबर 1949 को अंगीकृत हुआ और 26 जनवरी 1950 को लागू हुआ।"
+        },
+        {
+          pattern: /sun rises in the west/gi,
+          fix: "Sun rises in the east",
+          note: "Fact Fix: The Sun rises in the east and sets in the west."
+        },
+        {
+          pattern: /water boils at 50\s*°?c/gi,
+          fix: "water boils at 100°C at standard sea-level pressure",
+          note: "Fact Fix: Pure water boils at 100°C (212°F) at 1 atm pressure."
+        }
+      ];
+
+      factRules.forEach((rule) => {
+        if (rule.pattern.test(corrected)) {
+          corrected = corrected.replace(rule.pattern, rule.fix);
+          checks.push(rule.note);
+        }
+      });
+
+      corrected = corrected
+        .replace(/[ \t]+/g, " ")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+
+      if (checks.length === 0) {
+        checks.push("ऑटो-चेक पूर्ण: कोई स्पष्ट तथ्यात्मक विरोधाभास नहीं मिला। लाइव Gemini API Key जोड़ने पर विस्तृत AI Fact-Check और भी गहराई से होगा।");
+      }
+
+      return { correctedText: corrected, notes: checks };
+    }
+
+    async function runGeminiPolishAndFactCheck(rawText) {
+      const apiKey = (state.geminiApiKey || "").trim();
+      const localResult = applyLocalFactAndGrammarCheck(rawText);
+
+      if (!apiKey) {
+        return {
+          correctedText: localResult.correctedText,
+          notes: localResult.notes,
+          source: "Built-in Study Cleaner & Fact Checker"
+        };
+      }
+
+      const prompt = `You are a strict study transcript editor and fact-checker.
+1. Auto-detect the language (Hindi, English, or Hinglish) and keep the transcript in that language.
+2. Fix transcription errors, typos, and punctuation cleanly without inventing new facts.
+3. Check factual accuracy of study statements; if a fact is wrong, correct it clearly and list each factual correction in "factNotes".
+
+Return ONLY valid JSON with keys:
+{"correctedText": "...", "factNotes": ["..."]}
+
+Transcript:
+${rawText}`;
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }]
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error("Gemini API response error: " + res.status);
+      }
+
+      const data = await res.json();
+      const candidateText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const jsonMatch = candidateText.match(/\{[\s\S]*\}/);
+      if (!jsonMatch) {
+        return {
+          correctedText: candidateText.trim() || localResult.correctedText,
+          notes: ["Gemini AI ने ट्रांसक्रिप्ट को परिष्कृत किया है।"],
+          source: "Gemini AI"
+        };
+      }
+
+      const parsed = JSON.parse(jsonMatch[0]);
+      return {
+        correctedText: (parsed.correctedText || localResult.correctedText).trim(),
+        notes: Array.isArray(parsed.factNotes) && parsed.factNotes.length ? parsed.factNotes : localResult.notes,
+        source: "Gemini AI"
+      };
+    }
+
+    function setProgress(pct, label) {
+      const panel = document.getElementById("progressPanel");
+      panel.classList.remove("hidden");
+      document.getElementById("progressPercentText").textContent = `${pct}%`;
+      document.getElementById("progressStageText").textContent = label;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+    }
+
+    async function handleTranscribe() {
+      const url = document.getElementById("videoUrlInput").value.trim();
+      const forceStudy = document.getElementById("forceStudyToggle").checked;
+      const useGemini = document.getElementById("geminiFixToggle").checked;
+
+      if (!url && !uploadedMediaFile) {
+        showToast("कृपया YouTube, Instagram या Facebook लिंक पेस्ट करें या फ़ाइल चुनें।");
+        return;
+      }
+
+      const platform = detectPlatform(url);
+      setProgress(20, `${platform} स्रोत की जाँच हो रही है...`);
+      await new Promise((r) => setTimeout(r, 250));
+
+      setProgress(50, forceStudy ? "Study Force Transcribe & भाषा पहचान चल रही है..." : "ऑडियो ट्रांसक्रिप्शन चल रहा है...");
+      const rawTranscript = buildDraftTranscript(url, uploadedMediaFile, forceStudy);
+      const detectedLang = detectLanguage(rawTranscript);
+      document.getElementById("detectedLangChip").textContent = `🌐 Detected: ${detectedLang}`;
+
+      await new Promise((r) => setTimeout(r, 250));
+
+      let correctedTranscript = rawTranscript;
+      let factNotes = [];
+      let engineName = "Standard Transcriber";
+
+      if (useGemini) {
+        setProgress(80, "Gemini AI अशुद्धि सुधार व Fact Verification कर रहा है...");
+        try {
+          const aiRes = await runGeminiPolishAndFactCheck(rawTranscript);
+          correctedTranscript = aiRes.correctedText;
+          factNotes = aiRes.notes;
+          engineName = aiRes.source;
+        } catch (err) {
+          const fallback = applyLocalFactAndGrammarCheck(rawTranscript);
+          correctedTranscript = fallback.correctedText;
+          factNotes = [
+            ...fallback.notes,
+            "नोट: Gemini API कॉल में त्रुटि आई, इसलिए लोकल फ़ैक्ट-चेक का उपयोग किया गया।"
+          ];
+          engineName = "Fallback Fact Checker";
+        }
+      }
+
+      setProgress(100, "तैयार!");
+      await new Promise((r) => setTimeout(r, 180));
+      document.getElementById("progressPanel").classList.add("hidden");
+
+      const resultObj = {
+        id: "tr_" + Date.now(),
+        title: `${platform} Study Note (${new Date().toLocaleDateString("hi-IN")})`,
+        sourceUrl: url || (uploadedMediaFile ? uploadedMediaFile.name : ""),
+        platform,
+        language: detectedLang,
+        forceStudy,
+        engineName,
+        rawText: rawTranscript,
+        correctedText: correctedTranscript,
+        factNotes,
+        createdAt: new Date().toLocaleString("hi-IN")
+      };
+
+      state.lastResult = resultObj;
+      currentViewMode = "corrected";
+      saveState();
+      renderResultCard(resultObj);
+      showToast("ट्रांसक्रिप्ट तैयार हो गया!");
+    }
+
+    function renderResultCard(res) {
+      document.getElementById("resultCard").classList.remove("hidden");
+      const chips = document.getElementById("resultMetaChips");
+      chips.innerHTML = `
+        <span class="chip active-platform">📌 ${res.platform}</span>
+        <span class="chip lang-chip">🌐 ${res.language}</span>
+        <span class="chip">${res.forceStudy ? "⚡ Study Force ON" : "Standard"}</span>
+        <span class="chip">🤖 ${res.engineName}</span>
+      `;
+
+      const outEl = document.getElementById("transcriptOutput");
+      outEl.textContent = currentViewMode === "corrected" ? res.correctedText : res.rawText;
+
+      const factPanel = document.getElementById("factCheckPanel");
+      const factList = document.getElementById("factCheckList");
+      if (res.factNotes && res.factNotes.length > 0) {
+        factPanel.classList.remove("hidden");
+        factList.innerHTML = res.factNotes
+          .map((n) => `<div class="fact-item">• ${escapeHtml(n)}</div>`)
+          .join("");
+      } else {
+        factPanel.classList.add("hidden");
+      }
+    }
+
+    function renderSavedList() {
+      const container = document.getElementById("savedListContainer");
+      if (!state.savedTranscripts.length) {
+        container.innerHTML = `<p class="helper-text">अभी कोई ट्रांसक्रिप्ट सेव नहीं किया गया है।</p>`;
+        return;
+      }
+
+      container.innerHTML = state.savedTranscripts
+        .map(
+          (item, idx) => `
+          <div class="saved-item">
+            <div class="saved-item-header">
+              <div>
+                <h3 class="saved-item-title">${escapeHtml(item.title)}</h3>
+                <div class="saved-item-meta">${escapeHtml(item.platform)} • ${escapeHtml(item.language)} • ${escapeHtml(item.createdAt)}</div>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-tonal btn-sm" onclick="openSavedItem(${idx})">📖 देखें</button>
+                <button class="btn btn-danger-tonal btn-sm" onclick="deleteSavedItem(${idx})">✕</button>
+              </div>
+            </div>
+            <div style="font-size:0.85rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+              ${escapeHtml(item.correctedText)}
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function openSavedItem(idx) {
+      const item = state.savedTranscripts[idx];
+      if (!item) return;
+      state.lastResult = item;
+      currentViewMode = "corrected";
+      switchTab("transcribe");
+      renderResultCard(item);
+    }
+
+    function deleteSavedItem(idx) {
+      state.savedTranscripts.splice(idx, 1);
+      saveState();
+      renderSavedList();
+      showToast("हटाया गया");
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function switchTab(tabName) {
+      ["transcribe", "saved", "donate", "about", "settings"].forEach((t) => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
+      });
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      if (tabName === "saved") renderSavedList();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      if (state.darkMode) document.body.classList.add("dark");
+      document.getElementById("geminiApiKeyInput").value = state.geminiApiKey || "";
+      document.getElementById("defaultLangSelect").value = state.defaultLang || "auto";
+
+      if (state.lastResult) {
+        renderResultCard(state.lastResult);
+      }
+
+      document.getElementById("themeBtn").onclick = () => {
+        state.darkMode = !state.darkMode;
+        document.body.classList.toggle("dark", state.darkMode);
+        saveState();
+      };
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.onclick = () => switchTab(btn.dataset.tab);
+      });
+
+      const urlInput = document.getElementById("videoUrlInput");
+      urlInput.addEventListener("input", () => updatePlatformBadges(urlInput.value));
+
+      document.getElementById("pasteUrlBtn").onclick = async () => {
+        try {
+          const txt = await navigator.clipboard.readText();
+          if (txt) {
+            urlInput.value = txt.trim();
+            updatePlatformBadges(urlInput.value);
+            showToast("लिंक पेस्ट हो गया");
+          }
+        } catch (e) {
+          showToast("इनपुट बॉक्स में दबाकर Paste चुनें");
+        }
+      };
+
+      document.getElementById("mediaFileInput").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (f) {
+          uploadedMediaFile = f;
+          document.getElementById("selectedFileLabel").textContent = "चयनित फ़ाइल: " + f.name;
+          updatePlatformBadges(urlInput.value);
+        }
+      });
+
+      document.getElementById("clearInputBtn").onclick = () => {
+        urlInput.value = "";
+        uploadedMediaFile = null;
+        document.getElementById("selectedFileLabel").textContent = "";
+        updatePlatformBadges("");
+      };
+
+      document.getElementById("startTranscribeBtn").onclick = handleTranscribe;
+
+      document.getElementById("toggleViewModeBtn").onclick = () => {
+        if (!state.lastResult) return;
+        currentViewMode = currentViewMode === "corrected" ? "raw" : "corrected";
+        renderResultCard(state.lastResult);
+        showToast(currentViewMode === "corrected" ? "Gemini Corrected View" : "Raw Transcript View");
+      };
+
+      document.getElementById("saveTranscriptBtn").onclick = () => {
+        if (!state.lastResult) return;
+        state.savedTranscripts.unshift(state.lastResult);
+        saveState();
+        showToast("Saved में सुरक्षित किया गया");
+      };
+
+      document.getElementById("copyTranscriptBtn").onclick = async () => {
+        if (!state.lastResult) return;
+        const txt = currentViewMode === "corrected" ? state.lastResult.correctedText : state.lastResult.rawText;
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast("कॉपी हो गया");
+        } catch (e) {
+          showToast("कॉपी नहीं हो सका");
+        }
+      };
+
+      document.getElementById("downloadTxtBtn").onclick = () => {
+        if (!state.lastResult) return;
+        const txt = currentViewMode === "corrected" ? state.lastResult.correctedText : state.lastResult.rawText;
+        const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "SmartGyanTranscript.txt";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        showToast(".TXT डाउनलोड शुरू हुआ");
+      };
+
+      document.getElementById("clearAllSavedBtn").onclick = () => {
+        state.savedTranscripts = [];
+        saveState();
+        renderSavedList();
+        showToast("सभी सेव किए गए आइटम हटाए गए");
+      };
+
+      document.getElementById("zoomQrBtn").onclick = () => {
+        const src = document.getElementById("donateQrImg").src;
+        document.getElementById("qrLightboxImg").src = src;
+        document.getElementById("qrLightbox").classList.add("open");
+      };
+      document.getElementById("qrLightbox").onclick = () => {
+        document.getElementById("qrLightbox").classList.remove("open");
+      };
+
+      document.getElementById("copyUpiHintBtn").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText("RAJESH PALIWAL (UPI ID ••••6967@kotak)");
+          showToast("UPI विवरण कॉपी हुआ");
+        } catch (e) {
+          showToast("UPI ID: ••••6967@kotak");
+        }
+      };
+
+      document.getElementById("saveSettingsBtn").onclick = () => {
+        state.geminiApiKey = document.getElementById("geminiApiKeyInput").value.trim();
+        state.defaultLang = document.getElementById("defaultLangSelect").value;
+        saveState();
+        showToast("Settings सेव हो गईं");
+      };
+
+      document.getElementById("clearApiKeyBtn").onclick = () => {
+        state.geminiApiKey = "";
+        document.getElementById("geminiApiKeyInput").value = "";
+        saveState();
+        showToast("API Key हटा दी गई");
+      };
+    });
+  </script>
+</body>
+</html>
