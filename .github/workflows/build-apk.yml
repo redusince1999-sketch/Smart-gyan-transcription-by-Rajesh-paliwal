@@ -17,43 +17,13 @@ jobs:
       - name: 1. Checkout Repository
         uses: actions/checkout@v4
 
-      - name: 2. Verify and Prepare Project Files
+      - name: 2. Verify Project Files
         run: |
           set -e
-          mkdir -p www
-          if [ ! -f "www/index.html" ] && [ -f "index.html" ]; then
-            cp index.html www/index.html
-          fi
-          if [ ! -f "package.json" ]; then
-            cat <<'JSON' > package.json
-{
-  "name": "smart-gyan-transcription-by-rajesh-paliwal",
-  "version": "1.0.0",
-  "description": "Smart gyan transcription by Rajesh paliwal",
-  "main": "www/index.html",
-  "dependencies": {
-    "@capacitor/core": "^6.1.2",
-    "@capacitor/android": "^6.1.2",
-    "@capacitor/cli": "^6.1.2"
-  }
-}
-JSON
-          fi
-          if [ ! -f "capacitor.config.json" ]; then
-            cat <<'JSON' > capacitor.config.json
-{
-  "appId": "com.rajeshpaliwal.smartgyantranscription",
-  "appName": "Smart gyan transcription by Rajesh paliwal",
-  "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  }
-}
-JSON
-          fi
           test -f package.json
           test -f capacitor.config.json
           test -f www/index.html
+          ls -la www
 
       - name: 3. Setup Node.js 20
         uses: actions/setup-node@v4
@@ -66,7 +36,7 @@ JSON
           distribution: 'temurin'
           java-version: '17'
 
-      - name: 5. Install Capacitor & Sync Android
+      - name: 5. Install Capacitor & Add Android
         run: |
           set -e
           rm -f package-lock.json
@@ -74,33 +44,14 @@ JSON
           npx cap add android
           npx cap sync android
 
-      - name: 6. Ensure Internet Permission in AndroidManifest
-        run: |
-          set -e
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          if [ -f "$MANIFEST" ]; then
-            python3 -c '
-from pathlib import Path
-p = Path("android/app/src/main/AndroidManifest.xml")
-txt = p.read_text(encoding="utf-8")
-perm = "<uses-permission android:name=\"android.permission.INTERNET\" />"
-if perm not in txt and "<manifest" in txt:
-    txt = txt.replace("<manifest ", "<manifest ", 1)
-    idx = txt.find(">", txt.find("<manifest"))
-    if idx != -1:
-        txt = txt[:idx+1] + "\n    " + perm + txt[idx+1:]
-p.write_text(txt, encoding="utf-8")
-'
-          fi
-
-      - name: 7. Build Debug APK with Gradle
+      - name: 6. Build Debug APK with Gradle
         run: |
           set -e
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
-      - name: 8. Copy APK for Release
+      - name: 7. Copy APK for Release
         run: |
           set -e
           APK_SRC="android/app/build/outputs/apk/debug/app-debug.apk"
@@ -108,7 +59,7 @@ p.write_text(txt, encoding="utf-8")
           cp "$APK_SRC" SmartGyanTranscriptionByRajeshPaliwal.apk
           ls -lh SmartGyanTranscriptionByRajeshPaliwal.apk
 
-      - name: 9. Publish APK to GitHub Releases
+      - name: 8. Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
