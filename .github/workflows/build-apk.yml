@@ -44,14 +44,22 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: 6. Build Debug APK with Gradle
+      - name: 6. Add Internet & Audio Permissions in AndroidManifest
+        run: |
+          set -e
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ]; then
+            python3 -c 'import pathlib; p = pathlib.Path("android/app/src/main/AndroidManifest.xml"); txt = p.read_text(encoding="utf-8"); perms = ["<uses-permission android:name=\"android.permission.INTERNET\" />", "<uses-permission android:name=\"android.permission.RECORD_AUDIO\" />", "<uses-permission android:name=\"android.permission.MODIFY_AUDIO_SETTINGS\" />"]; add_block = "\n    ".join([x for x in perms if x not in txt]); txt = txt.replace("<application", "    " + add_block + "\n    <application", 1) if (add_block and "<application" in txt) else txt; p.write_text(txt, encoding="utf-8")'
+          fi
+
+      - name: 7. Build Debug APK with Gradle
         run: |
           set -e
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
-      - name: 7. Copy APK for Release
+      - name: 8. Copy APK for Release
         run: |
           set -e
           APK_SRC="android/app/build/outputs/apk/debug/app-debug.apk"
@@ -59,7 +67,7 @@ jobs:
           cp "$APK_SRC" SmartGyanTranscriptionByRajeshPaliwal.apk
           ls -lh SmartGyanTranscriptionByRajeshPaliwal.apk
 
-      - name: 8. Publish APK to GitHub Releases
+      - name: 9. Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
