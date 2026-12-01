@@ -1,14 +1,12 @@
 {
-  "name": "smart-gyan-transcription-by-rajesh-paliwal",
+  "name": "smart-gyan-transcribe-backend",
   "version": "1.0.0",
-  "description": "Smart gyan transcription by Rajesh paliwal — Hindi & English auto-detect video transcriber with Study Force mode, Gemini AI correction & fact verification, Donate QR, and About Me.",
-  "main": "www/index.html",
+  "main": "server.js",
   "scripts": {
-    "build": "echo 'Static mobile bundle ready in www/'"
+    "start": "node server.js"
   },
   "dependencies": {
-    "@capacitor/core": "^6.1.2",
-    "@capacitor/android": "^6.1.2",
-    "@capacitor/cli": "^6.1.2"
+    "cors": "^2.8.5",
+    "express": "^4.21.1"
   }
 }
